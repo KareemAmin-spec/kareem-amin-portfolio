@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Kareem Amin — Creative Developer & Digital Creator. Web development, photography, videography and graphic design.">
+  <title>Kareem Amin — Creative Developer & Digital Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Kareem Amin home">KA<span>.</span></a>
+    <nav class="desktop-nav">
+      <a href="#about" data-i18n="navAbout">About</a><a href="#work" data-i18n="navWork">Work</a>
+      <a href="#services" data-i18n="navServices">Services</a><a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="#contact" data-i18n="letsTalk">LET'S TALK <span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">INDEPENDENT CREATIVE PROFESSIONAL</span></div>
+        <h1><span data-i18n="heroHi">HELLO, I'M</span><br><span class="hero-name">KAREEM<br>AMIN<span class="gold-dot">.</span></span></h1>
+        <p class="hero-role" data-i18n="heroRole">Creative Developer <i>&</i> Digital Creator</p>
+        <p class="hero-desc" data-i18n="heroDesc">I build digital experiences, create visual stories, and turn ideas into meaningful work.</p>
+        <div class="hero-buttons"><a class="btn btn-gold" href="#work" data-i18n="exploreWork">EXPLORE MY WORK <span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></span></a><a class="text-link" href="#contact" data-i18n="getInTouch">GET IN TOUCH <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+        <div class="hero-meta"><span data-i18n="basedIn">BASED IN EGYPT</span><span class="availability"><i></i><span data-i18n="available">AVAILABLE FOR COLLABORATION</span></span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-frame">
+          <div class="visual-top"><span>KA / 001</span><span>CREATIVE PORTFOLIO</span></div>
+          <div class="visual-art">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-monogram" id="heroMonogram">K<span>A</span></div><img id="heroProfileImage" alt="Kareem Amin portrait" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.86;mix-blend-mode:screen">
+            <div class="art-cross cross-one"></div><div class="art-cross cross-two"></div>
+            <div class="art-caption">IDEAS INTO<br><b>EXPERIENCE.</b></div>
+          </div>
+          <div class="visual-bottom"><span>DESIGN / DEVELOP / CREATE</span><span>2026 — ∞</span></div>
+        </div>
+        <div class="floating-tag">CREATIVITY<br><b>WITHOUT LIMITS</b></div>
+        <div class="hero-index">01 — 04</div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Skills"><div class="ticker-track"><span>WEB DEVELOPMENT ✳</span><span>PHOTOGRAPHY ✳</span><span>VIDEOGRAPHY ✳</span><span>GRAPHIC DESIGN ✳</span><span>WEB DEVELOPMENT ✳</span><span>PHOTOGRAPHY ✳</span><span>VIDEOGRAPHY ✳</span><span>GRAPHIC DESIGN ✳</span></div></section>
+
+    <section class="about section-wrap section-pad" id="about">
+      <div class="section-kicker"><span>01 / <span data-i18n="aboutKicker">A LITTLE ABOUT ME</span></span><span class="kicker-line"></span></div>
+      <div class="about-grid"><h2 data-i18n="aboutTitle">I CREATE.<br>I BUILD.<br><em>I CONNECT.</em></h2><div class="about-text"><p data-i18n="aboutText">I'm Kareem Amin, a multidisciplinary creative working across web development and visual media. I enjoy bringing ideas to life — from building functional websites to crafting images, videos, and designs that communicate with purpose.</p><a class="underlined-link" href="#contact" data-i18n="aboutLink">LET'S CREATE SOMETHING <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></div>
+      <div class="stats-row"><div><strong>04<span>+</span></strong><small data-i18n="statFields">CREATIVE FIELDS</small></div><div><strong>∞</strong><small data-i18n="statIdeas">IDEAS TO EXPLORE</small></div><div><strong>01</strong><small data-i18n="statMindset">CURIOUS MINDSET</small></div></div>
+    </section>
+
+    <section class="work-section section-wrap section-pad" id="work">
+      <div class="section-kicker"><span>02 / <span data-i18n="selectedWork">SELECTED WORK</span></span><span class="kicker-line"></span></div>
+      <div class="work-heading"><h2 data-i18n="workTitle">A SELECTION OF<br><em>WHAT I DO.</em></h2><p data-i18n="workDesc">A growing collection of projects, experiments, and visual stories.</p></div>
+      <div class="filter-row" id="filters">
+        <button class="filter-btn active" data-filter="all" data-i18n="filterAll">ALL WORK</button>
+        <button class="filter-btn" data-filter="web" data-i18n="filterWeb">WEB DEVELOPMENT</button>
+        <button class="filter-btn" data-filter="photo" data-i18n="filterPhoto">PHOTOGRAPHY</button>
+        <button class="filter-btn" data-filter="video" data-i18n="filterVideo">VIDEOGRAPHY</button>
+        <button class="filter-btn" data-filter="design" data-i18n="filterDesign">GRAPHIC DESIGN</button>
+      </div>
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project-card placeholder-card"><div class="project-art art-web"><span>01</span><b>YOUR NEXT<br>BIG IDEA.</b><small>WEB DEVELOPMENT</small></div><div class="project-info"><div><h3 data-i18n="sampleTitle">Your next project</h3><p data-i18n="sampleDesc">Your work will appear here.</p></div><span class="project-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></div></article>
+        <article class="project-card placeholder-card"><div class="project-art art-photo"><span>02</span><b>FRAME<br>THE MOMENT.</b><small>PHOTOGRAPHY</small></div><div class="project-info"><div><h3 data-i18n="sampleTitle2">Visual stories</h3><p data-i18n="sampleDesc2">A space for your photography.</p></div><span class="project-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></div></article>
+        <article class="project-card placeholder-card"><div class="project-art art-design"><span>03</span><b>MAKE IT<br>MATTER.</b><small>GRAPHIC DESIGN</small></div><div class="project-info"><div><h3 data-i18n="sampleTitle3">Design explorations</h3><p data-i18n="sampleDesc3">A space for your visual design.</p></div><span class="project-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></div></article>
+      </div>
+      <p class="projects-note" data-i18n="projectsNote">More projects are on the way. Check back soon.</p>
+    </section>
+
+    <section class="services-section section-wrap section-pad" id="services">
+      <div class="section-kicker"><span>03 / <span data-i18n="whatIDo">WHAT I DO</span></span><span class="kicker-line"></span></div>
+      <h2 data-i18n="servicesTitle">FROM FIRST IDEA<br>TO <em>FINAL FRAME.</em></h2>
+      <div class="services-list">
+        <div class="service-row"><span class="service-no">01</span><h3 data-i18n="serviceWeb">Web Development</h3><p data-i18n="serviceWebDesc">Responsive websites & digital experiences</p><span class="service-icon"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></div>
+        <div class="service-row"><span class="service-no">02</span><h3 data-i18n="servicePhoto">Photography</h3><p data-i18n="servicePhotoDesc">Visual storytelling & creative photography</p><span class="service-icon"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></div>
+        <div class="service-row"><span class="service-no">03</span><h3 data-i18n="serviceVideo">Videography & Editing</h3><p data-i18n="serviceVideoDesc">Video production, editing & direction</p><span class="service-icon"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></div>
+        <div class="service-row"><span class="service-no">04</span><h3 data-i18n="serviceDesign">Graphic Design</h3><p data-i18n="serviceDesignDesc">Brand visuals, campaigns & digital design</p><span class="service-icon"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></div>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap section-pad" id="contact">
+      <div class="section-kicker"><span>04 / <span data-i18n="contactKicker">LET'S CONNECT</span></span><span class="kicker-line"></span></div>
+      <div class="contact-inner"><p data-i18n="contactIntro">HAVE A PROJECT IN MIND?</p><h2 data-i18n="contactTitle">LET'S MAKE<br><em>IT HAPPEN.</em></h2><a class="contact-email" href="mailto:hello@kareemamin.com">LET'S START A CONVERSATION <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+      <div class="social-links"><a data-social="facebook" href="#" target="_blank" rel="noreferrer"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i> FACEBOOK</a><a data-social="instagram" href="#" target="_blank" rel="noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> INSTAGRAM</a><a data-social="whatsapp" href="#" target="_blank" rel="noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WHATSAPP</a><a data-social="github" href="#" target="_blank" rel="noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GITHUB</a><a data-social="linkedin" href="#" target="_blank" rel="noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LINKEDIN</a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="#home">KA<span>.</span></a><span>© <span id="year"></span> KAREEM AMIN. <span data-i18n="rights">ALL RIGHTS RESERVED.</span></span><a href="#home" data-i18n="backTop">BACK TO TOP ↑</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
