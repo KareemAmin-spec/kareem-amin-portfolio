@@ -6,7 +6,7 @@ const I18N = {
   aboutKicker:"A LITTLE ABOUT ME",aboutTitle:"I CREATE.<br>I BUILD.<br><em>I CONNECT.</em>",aboutText:"I'm Kareem Amin, a multidisciplinary creative working across web development and visual media. I enjoy bringing ideas to life — from building functional websites to crafting images, videos, and designs that communicate with purpose.",aboutLink:"LET'S CREATE SOMETHING ↗",
   statFields:"CREATIVE FIELDS",statIdeas:"IDEAS TO EXPLORE",statMindset:"CURIOUS MINDSET",selectedWork:"SELECTED WORK",workTitle:"A SELECTION OF<br><em>WHAT I DO.</em>",workDesc:"A growing collection of projects, experiments, and visual stories.",
   filterAll:"ALL WORK",filterWeb:"WEB DEVELOPMENT",filterPhoto:"PHOTOGRAPHY",filterVideo:"VIDEOGRAPHY",filterDesign:"GRAPHIC DESIGN",sampleTitle:"Your next project",sampleDesc:"Your work will appear here.",sampleTitle2:"Visual stories",sampleDesc2:"A space for your photography.",sampleTitle3:"Design explorations",sampleDesc3:"A space for your visual design.",projectsNote:"More projects are on the way. Check back soon.",
-  whatIDo:"WHAT I DO",servicesTitle:"FROM FIRST IDEA<br>TO <em>FINAL FRAME.</em>",serviceWeb:"Web Development",serviceWebDesc:"Responsive websites & digital experiences",servicePhoto:"Photography",servicePhotoDesc:"Visual storytelling & creative photography",serviceVideo:"Videography & Editing",serviceVideoDesc:"Video production, editing & direction",serviceDesign:"Graphic Design",serviceDesignDesc:"Brand visuals, campaigns & digital design",
+  partnersKicker:"SUCCESS PARTNERS",partnersTitle:"BUILT WITH<br><em>GREAT PEOPLE.</em>",partnersDesc:"Projects and brands I’ve had the pleasure to work with.",whatIDo:"WHAT I DO",servicesTitle:"FROM FIRST IDEA<br>TO <em>FINAL FRAME.</em>",serviceWeb:"Web Development",serviceWebDesc:"Responsive websites & digital experiences",servicePhoto:"Photography",servicePhotoDesc:"Visual storytelling & creative photography",serviceVideo:"Videography & Editing",serviceVideoDesc:"Video production, editing & direction",serviceDesign:"Graphic Design",serviceDesignDesc:"Brand visuals, campaigns & digital design",
   contactKicker:"LET'S CONNECT",contactIntro:"HAVE A PROJECT IN MIND?",contactTitle:"LET'S MAKE<br><em>IT HAPPEN.</em>",rights:"ALL RIGHTS RESERVED.",backTop:"BACK TO TOP ↑"
  },
  ar:{
@@ -16,7 +16,7 @@ const I18N = {
   aboutKicker:"نبذة بسيطة عني",aboutTitle:"أبتكر.<br>أبني.<br><em>أصنع الفرق.</em>",aboutText:"أنا كريم أمين، مبدع متعدد التخصصات أعمل في تطوير المواقع وصناعة المحتوى البصري. أستمتع بتحويل الأفكار إلى واقع؛ بدايةً من بناء مواقع عملية، وصولًا إلى صناعة الصور والفيديوهات والتصميمات التي توصل رسالتها بوضوح.",aboutLink:"خلينا نبتكر حاجة سوا ↗",
   statFields:"مجالات إبداعية",statIdeas:"أفكار بلا حدود",statMindset:"شغف بالتعلّم",selectedWork:"أعمال مختارة",workTitle:"نماذج من<br><em>أعمالي.</em>",workDesc:"مجموعة متجددة من المشروعات والتجارب والقصص البصرية.",
   filterAll:"كل الأعمال",filterWeb:"تطوير المواقع",filterPhoto:"التصوير",filterVideo:"الفيديو والمونتاج",filterDesign:"التصميم الجرافيكي",sampleTitle:"مشروعك القادم",sampleDesc:"ستظهر أعمالك هنا.",sampleTitle2:"قصص بصرية",sampleDesc2:"مساحة لأعمال التصوير.",sampleTitle3:"تجارب تصميمية",sampleDesc3:"مساحة لأعمال التصميم.",projectsNote:"المزيد من المشروعات قريبًا. تابع التحديثات.",
-  whatIDo:"ماذا أقدم؟",servicesTitle:"من أول فكرة<br>إلى <em>آخر لمسة.</em>",serviceWeb:"تطوير المواقع",serviceWebDesc:"مواقع متجاوبة وتجارب رقمية",servicePhoto:"التصوير الفوتوغرافي",servicePhotoDesc:"حكايات بصرية وتصوير إبداعي",serviceVideo:"تصوير ومونتاج الفيديو",serviceVideoDesc:"إنتاج الفيديو والمونتاج والإخراج",serviceDesign:"التصميم الجرافيكي",serviceDesignDesc:"هويات بصرية وحملات وتصميمات رقمية",
+  partnersKicker:"شركاء النجاح",partnersTitle:"نجاحات<br><em>صنعناها سوا.</em>",partnersDesc:"مشروعات وعلامات تجارية سعدت بالعمل معها.",whatIDo:"ماذا أقدم؟",servicesTitle:"من أول فكرة<br>إلى <em>آخر لمسة.</em>",serviceWeb:"تطوير المواقع",serviceWebDesc:"مواقع متجاوبة وتجارب رقمية",servicePhoto:"التصوير الفوتوغرافي",servicePhotoDesc:"حكايات بصرية وتصوير إبداعي",serviceVideo:"تصوير ومونتاج الفيديو",serviceVideoDesc:"إنتاج الفيديو والمونتاج والإخراج",serviceDesign:"التصميم الجرافيكي",serviceDesignDesc:"هويات بصرية وحملات وتصميمات رقمية",
   contactKicker:"لنتواصل",contactIntro:"لديك مشروع أو فكرة؟",contactTitle:"دعنا نحولها<br><em>إلى واقع.</em>",rights:"جميع الحقوق محفوظة.",backTop:"العودة للأعلى ↑"
  }
 };
@@ -46,10 +46,30 @@ async function loadProjects(){
  if(!error&&data){allProjects=data;document.querySelectorAll(".placeholder-card").forEach(el=>el.remove());renderProjects("all")}
 }
 document.querySelectorAll(".filter-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderProjects(btn.dataset.filter)}));
+
+
+function renderSuccessPartners(partners){
+ const section=document.getElementById('partners'),track=document.getElementById('partnersTrack');
+ if(!section||!track)return;
+ const visible=partners.filter(p=>p&&p.published!==false&&p.name&&p.logo).sort((a,b)=>(Number(a.sort_order)||0)-(Number(b.sort_order)||0));
+ if(!visible.length){section.hidden=true;return}
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const card=(p,duplicate=false)=>{const safeUrl=/^https?:\/\//i.test(p.url||'')?p.url:'';return `<a class="partner-item" ${safeUrl?'href="'+esc(safeUrl)+'" target="_blank" rel="noopener noreferrer"':'aria-label="'+esc(p.name)+'"'} ${duplicate?'tabindex="-1" aria-hidden="true"':''}><span class="partner-logo-wrap"><img src="${esc(p.logo)}" alt="" loading="lazy"></span><span class="partner-name">${esc(p.name)}</span></a>`};
+ // Repeat the set inside each half so even a small partner list fills the viewport.
+ const copies=Math.max(1,Math.ceil((window.innerWidth*1.35)/(visible.length*230)));
+ const groupHTML=Array.from({length:copies},()=>visible.map(p=>card(p)).join('')).join('');
+ const duplicateHTML=Array.from({length:copies},()=>visible.map(p=>card(p,true)).join('')).join('');
+ track.innerHTML=`<div class="partners-group">${groupHTML}</div><div class="partners-group" aria-hidden="true">${duplicateHTML}</div>`;
+ const groupWidth=visible.length*copies*230;
+ track.style.setProperty('--partners-duration',Math.max(22,Math.round(groupWidth/55))+'s');
+ section.hidden=false;
+}
+
 async function loadPortfolioSettings(){
  if(!db)return;
  const {data}=await db.from('site_settings').select('settings').eq('id',1).maybeSingle();
  const s=data?.settings;if(!s)return;
+ renderSuccessPartners(Array.isArray(s.partners)?s.partners:[]);
  const c=s.colors||{},root=document.documentElement;
  if(c.bg)root.style.setProperty('--bg',c.bg);
  if(c.primary){root.style.setProperty('--accent',c.primary);root.style.setProperty('--gold',c.primary)}

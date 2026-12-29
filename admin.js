@@ -205,7 +205,7 @@
   document.querySelectorAll('.admin-nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.admin-nav button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.admin-tab-panel').forEach(p=>p.hidden=p.dataset.panel!==btn.dataset.tab);$('adminTitle').textContent=btn.textContent.replace(/[⌂▦◉✳↗]/g,'').trim()}));
   let siteSettings={};
   const defaults={bg:'#101010',primary:'#c5a675',accent:'#c5a675',text:'#f0eee9'};
-  async function loadSettings(){const {data}=await db.from('site_settings').select('settings').eq('id',1).maybeSingle();siteSettings=data?.settings||{};const c={...defaults,...(siteSettings.colors||{})};document.documentElement.style.setProperty('--bg',c.bg);document.documentElement.style.setProperty('--accent',c.primary);document.documentElement.style.setProperty('--gold',c.primary);document.documentElement.style.setProperty('--cyan',c.accent);document.documentElement.style.setProperty('--text',c.text);$('colorBg').value=c.bg;$('colorPrimary').value=c.primary;$('colorAccent').value=c.accent;$('colorText').value=c.text;$('contactEmail').value=siteSettings.email||'';['whatsapp','facebook','instagram','github','linkedin'].forEach(k=>{$('contact'+k[0].toUpperCase()+k.slice(1)).value=(siteSettings.social||{})[k]||''});const visibility=siteSettings.contactVisibility||{};['Email','Whatsapp','Facebook','Instagram','Github','Linkedin'].forEach(k=>{const el=$('showContact'+k);if(el)el.checked=visibility[k.toLowerCase()]!==false});$('usePortrait').checked=!!siteSettings.showPortrait;if(siteSettings.profileImage){$('profilePreview').src=siteSettings.profileImage}refreshContactPreviews()}
+  async function loadSettings(){const {data}=await db.from('site_settings').select('settings').eq('id',1).maybeSingle();siteSettings=data?.settings||{};const c={...defaults,...(siteSettings.colors||{})};document.documentElement.style.setProperty('--bg',c.bg);document.documentElement.style.setProperty('--accent',c.primary);document.documentElement.style.setProperty('--gold',c.primary);document.documentElement.style.setProperty('--cyan',c.accent);document.documentElement.style.setProperty('--text',c.text);$('colorBg').value=c.bg;$('colorPrimary').value=c.primary;$('colorAccent').value=c.accent;$('colorText').value=c.text;$('contactEmail').value=siteSettings.email||'';['whatsapp','facebook','instagram','github','linkedin'].forEach(k=>{$('contact'+k[0].toUpperCase()+k.slice(1)).value=(siteSettings.social||{})[k]||''});const visibility=siteSettings.contactVisibility||{};['Email','Whatsapp','Facebook','Instagram','Github','Linkedin'].forEach(k=>{const el=$('showContact'+k);if(el)el.checked=visibility[k.toLowerCase()]!==false});$('usePortrait').checked=!!siteSettings.showPortrait;if(siteSettings.profileImage){$('profilePreview').src=siteSettings.profileImage}refreshContactPreviews();renderPartnersAdmin()}
   async function saveSettings(next){siteSettings={...siteSettings,...next};const {error}=await db.from('site_settings').upsert({id:1,settings:siteSettings,updated_at:new Date().toISOString()},{onConflict:'id'});return error}
   $('saveColors').addEventListener('click',async()=>{const colors={bg:$('colorBg').value,primary:$('colorPrimary').value,accent:$('colorAccent').value,text:$('colorText').value};const e=await saveSettings({colors});if(!e){document.documentElement.style.setProperty('--bg',colors.bg);document.documentElement.style.setProperty('--accent',colors.primary);document.documentElement.style.setProperty('--gold',colors.primary);document.documentElement.style.setProperty('--cyan',colors.accent);document.documentElement.style.setProperty('--text',colors.text)}$('colorMessage').textContent=e?'Could not save: '+e.message:'Colors saved. Refresh the portfolio to see the update.';});
   $('resetColors').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>{$('color'+({bg:'Bg',primary:'Primary',accent:'Accent',text:'Text'}[k])).value=v})});
@@ -216,5 +216,79 @@
   refreshContactPreviews();
   $('profileFile').addEventListener('change',()=>{const f=$('profileFile').files[0];if(f){if(f.size>5*1024*1024){$('profileMessage').textContent='Image must be 5 MB or smaller.';$('profileFile').value='';return}$('profilePreview').src=URL.createObjectURL(f)}});
   $('saveProfile').addEventListener('click',async()=>{const f=$('profileFile').files[0];$('profileMessage').textContent='Saving profile…';let image=siteSettings.profileImage||'';if(f){const ext=f.name.split('.').pop().toLowerCase();const path='profile/portrait-'+Date.now()+'.'+ext;const {error:upErr}=await db.storage.from('portfolio-assets').upload(path,f,{upsert:true,contentType:f.type});if(upErr){$('profileMessage').textContent='Upload failed: '+upErr.message;return}image=db.storage.from('portfolio-assets').getPublicUrl(path).data.publicUrl}const err=await saveSettings({profileImage:image,showPortrait:$('usePortrait').checked});$('profileMessage').textContent=err?'Could not save: '+err.message:'Profile saved successfully.'});
+
+  let editingPartnerId = null;
+  const partnerBucket = 'portfolio-assets';
+  const partnerEsc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function renderPartnersAdmin(){
+    const box=$('partnersAdminList'); if(!box)return;
+    const partners=Array.isArray(siteSettings.partners)?siteSettings.partners:[];
+    if(!partners.length){box.innerHTML='<p class="empty-state">لسه مفيش شركاء مضافين.</p>';return}
+    box.innerHTML=partners.slice().sort((a,b)=>(Number(a.sort_order)||0)-(Number(b.sort_order)||0)).map(p=>`
+      <article class="admin-list-item partner-admin-item">
+        <img src="${partnerEsc(p.logo||'')}" alt="" class="partner-admin-thumb">
+        <div class="admin-list-copy"><strong>${partnerEsc(p.name)}</strong><small>${p.published===false?'مخفي':'منشور'} · ترتيب ${Number(p.sort_order)||0}</small></div>
+        <div class="admin-list-actions"><button type="button" class="admin-btn secondary" data-partner-edit="${partnerEsc(p.id)}">تعديل</button><button type="button" class="admin-btn secondary" data-partner-delete="${partnerEsc(p.id)}">حذف</button></div>
+      </article>`).join('');
+    box.querySelectorAll('[data-partner-edit]').forEach(b=>b.addEventListener('click',()=>editPartner(b.dataset.partnerEdit)));
+    box.querySelectorAll('[data-partner-delete]').forEach(b=>b.addEventListener('click',()=>deletePartner(b.dataset.partnerDelete)));
+  }
+  function resetPartnerForm(){
+    editingPartnerId=null;$('partnerForm').reset();$('partnerSort').value='0';$('partnerPublished').checked=true;
+    $('partnerLogoFile').value='';$('partnerLogoPreview').hidden=true;$('partnerLogoPreview').removeAttribute('src');
+    $('savePartnerBtn').textContent='حفظ الشريك';$('cancelPartnerEdit').hidden=true;
+  }
+  function editPartner(id){
+    const p=(siteSettings.partners||[]).find(x=>String(x.id)===String(id));if(!p)return;
+    editingPartnerId=p.id;$('partnerName').value=p.name||'';$('partnerUrl').value=p.url||'';
+    $('partnerSort').value=Number(p.sort_order)||0;$('partnerPublished').checked=p.published!==false;
+    $('partnerLogoFile').value='';$('partnerLogoPreview').src=p.logo||'';$('partnerLogoPreview').hidden=!p.logo;
+    $('savePartnerBtn').textContent='حفظ التعديلات';$('cancelPartnerEdit').hidden=false;
+    $('partnerMessage').textContent='أنت تعدّل بيانات: '+p.name;
+    $('partnerForm').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  async function deletePartner(id){
+    const p=(siteSettings.partners||[]).find(x=>String(x.id)===String(id));if(!p)return;
+    if(!confirm('هل تريد حذف الشريك "'+p.name+'"؟'))return;
+    const next=(siteSettings.partners||[]).filter(x=>String(x.id)!==String(id));
+    $('partnerMessage').textContent='جاري الحذف...';
+    const err=await saveSettings({partners:next});
+    $('partnerMessage').textContent=err?'تعذر الحذف: '+err.message:'تم حذف الشريك.';
+    if(!err)renderPartnersAdmin();
+  }
+  $('partnerLogoFile')?.addEventListener('change',()=>{
+    const f=$('partnerLogoFile').files[0];if(!f)return;
+    if(!['image/png','image/jpeg','image/webp'].includes(f.type)){ $('partnerMessage').textContent='صيغة اللوجو غير مدعومة. استخدم PNG أو JPG أو WEBP.';$('partnerLogoFile').value='';return }
+    if(f.size>5*1024*1024){$('partnerMessage').textContent='حجم اللوجو يجب ألا يتجاوز 5MB.';$('partnerLogoFile').value='';return}
+    $('partnerLogoPreview').src=URL.createObjectURL(f);$('partnerLogoPreview').hidden=false;
+  });
+  $('cancelPartnerEdit')?.addEventListener('click',resetPartnerForm);
+  $('partnerForm')?.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const name=$('partnerName').value.trim(),url=$('partnerUrl').value.trim(),file=$('partnerLogoFile').files[0];
+    const message=$('partnerMessage'),btn=$('savePartnerBtn');
+    if(url&&!/^https?:\/\//i.test(url)){message.textContent='رابط الموقع لازم يبدأ بـ https:// أو http://';return}
+    if(file&&!['image/png','image/jpeg','image/webp'].includes(file.type)){message.textContent='صيغة اللوجو غير مدعومة. استخدم PNG أو JPG أو WEBP.';return}
+    if(file&&file.size>5*1024*1024){message.textContent='حجم اللوجو يجب ألا يتجاوز 5MB.';return}
+    const current=Array.isArray(siteSettings.partners)?siteSettings.partners.slice():[];
+    const existing=editingPartnerId?current.find(p=>String(p.id)===String(editingPartnerId)):null;
+    if(!file&&!existing?.logo){message.textContent='ارفع لوجو الشريك أولًا.';return}
+    btn.disabled=true;message.textContent='جاري حفظ بيانات الشريك...';
+    let logo=existing?.logo||'';
+    if(file){
+      const ext=(file.name.split('.').pop()||'png').toLowerCase().replace(/[^a-z0-9]/g,'')||'png';
+      const path='partners/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+      const {error:uploadError}=await db.storage.from(partnerBucket).upload(path,file,{upsert:false,contentType:file.type||'image/png'});
+      if(uploadError){btn.disabled=false;message.textContent='فشل رفع اللوجو: '+uploadError.message;return}
+      logo=db.storage.from(partnerBucket).getPublicUrl(path).data.publicUrl;
+    }
+    const record={id:existing?.id||('partner-'+Date.now()),name,logo,url,sort_order:Number($('partnerSort').value)||0,published:$('partnerPublished').checked};
+    const next=existing?current.map(p=>String(p.id)===String(editingPartnerId)?record:p):[...current,record];
+    const err=await saveSettings({partners:next});
+    btn.disabled=false;
+    if(err){message.textContent='تعذر حفظ البيانات: '+err.message;return}
+    message.textContent='تم حفظ الشريك بنجاح.';resetPartnerForm();renderPartnersAdmin();
+  });
+
   const originalShowManager=showManager;
 })();
